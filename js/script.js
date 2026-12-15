@@ -349,3 +349,32 @@
   });
 })();
 
+
+/* ---------- Core Memories lightbox ---------- */
+(function () {
+  var items = document.querySelectorAll(".memory img");
+  var box = document.getElementById("lightbox");
+  if (!items.length || !box) return;
+  var big = document.getElementById("lb-img");
+  var cur = 0;
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    big.src = items[cur].src;
+    big.alt = items[cur].alt;
+  }
+  function open(i) { show(i); box.hidden = false; document.body.style.overflow = "hidden"; }
+  function close() { box.hidden = true; document.body.style.overflow = ""; }
+  Array.prototype.forEach.call(document.querySelectorAll(".memory"), function (b, i) {
+    b.addEventListener("click", function () { open(i); });
+  });
+  box.querySelector(".lb-close").addEventListener("click", close);
+  box.querySelector(".lb-prev").addEventListener("click", function (e) { e.stopPropagation(); show(cur - 1); });
+  box.querySelector(".lb-next").addEventListener("click", function (e) { e.stopPropagation(); show(cur + 1); });
+  box.addEventListener("click", function (e) { if (e.target === box) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (box.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(cur - 1);
+    else if (e.key === "ArrowRight") show(cur + 1);
+  });
+})();
