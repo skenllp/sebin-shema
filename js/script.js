@@ -1,5 +1,5 @@
 /* ============================================================
-   SEBIN & SHEMA — BETROTHAL & WEDDING INVITATION
+   SEBIN & SHEMA — WEDDING INVITATION
    Vanilla JS — cover opening, countdown, music, scroll reveal, RSVP
    ============================================================ */
 (function () {
@@ -28,13 +28,6 @@
   }
   if (cover) cover.addEventListener("click", openInvite);
 
-  /* ---------- Countdown — Betrothal: 21 November 2026, 11:00 AM IST ---------- */
-  var targetDate = new Date("2026-11-21T11:00:00+05:30").getTime();
-  var elDays = document.getElementById("cd-days");
-  var elHours = document.getElementById("cd-hours");
-  var elMins = document.getElementById("cd-mins");
-  var elSecs = document.getElementById("cd-secs");
-
   function pad(n) { return String(n).padStart(2, "0"); }
 
   function animateNum(el, newVal) {
@@ -44,18 +37,6 @@
       el.textContent = newVal;
       el.style.opacity = "1";
     }, 120);
-  }
-
-  function tickCountdown() {
-    var diff = Math.max(0, targetDate - Date.now());
-    animateNum(elDays,  pad(Math.floor(diff / 86400000)));
-    animateNum(elHours, pad(Math.floor((diff % 86400000) / 3600000)));
-    animateNum(elMins,  pad(Math.floor((diff % 3600000)  / 60000)));
-    animateNum(elSecs,  pad(Math.floor((diff % 60000)    / 1000)));
-  }
-  if (elDays && elHours && elMins && elSecs) {
-    tickCountdown();
-    setInterval(tickCountdown, 1000);
   }
 
   /* ---------- Countdown — Wedding: 18 January 2027, 10:00 AM IST ---------- */
